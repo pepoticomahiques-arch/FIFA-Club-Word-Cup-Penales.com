@@ -1,0 +1,64 @@
+<!doctype html><html lang="es"><head><title>FIFA-Club-Word-Cup-Penales.com</title>
+<meta name="claude:search" content="Juego de tandas de penales del FIFA Club World Cup 25 que se juega directo en el navegador. Arriba hay un cartel con el logo de la app y un botón para descargar la versión de escritorio para Windows. Estilo negro y dorado.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+html,body{margin:0}
+/* Layout: cartel fijo arriba con logo + botón, el juego ocupa todo el resto de la pantalla */
+:root{
+  --bg:#050403;
+  --bar:#0d0a05;
+  --line:#3a2d10;
+  --gold:#e3b93c;
+  --gold-deep:#b98a1e;
+  --ink:#f6efd8;
+  --muted:#a89560;
+  --font:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);display:flex;flex-direction:column;overflow:hidden}
+.bar{background:var(--bar);border-bottom:1px solid var(--line);flex:none}
+.bar-in{display:flex;align-items:center;gap:12px;padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.logo{width:44px;height:44px;border-radius:10px;flex:none;display:block}
+.who{min-width:0;flex:1;line-height:1.2}
+.who b{display:block;font-size:15px;font-weight:800;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who span{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dl{text-decoration:none;flex:none;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(var(--gold),var(--gold-deep));color:#1a1200;font:800 14px/1 var(--font);text-transform:uppercase;letter-spacing:.03em;text-decoration:none;border:0;border-radius:6px;padding:12px 16px;cursor:pointer;box-shadow:0 0 16px rgba(227,185,60,.35)}
+.dl:hover{filter:brightness(1.08)}
+.dl:active{transform:scale(.97)}
+.dl:focus-visible,.x:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.dl svg{width:16px;height:16px;flex:none}
+.dl[aria-busy="true"]{opacity:.7;pointer-events:none}
+.x{flex:none;width:32px;height:32px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:18px;line-height:1;cursor:pointer}
+.x:hover{color:var(--ink);border-color:var(--gold-deep)}
+.msg{flex:none;margin:0;padding:6px max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));background:#2a1a05;color:var(--ink);font-size:13px}
+.game{flex:1;min-height:0;width:100%;border:0;display:block;background:#000}
+@media (max-width:560px){
+  .who{display:none}
+  .bar-in{justify-content:space-between}
+  .logo{width:38px;height:38px}
+  .dl{font-size:13px;padding:11px 13px}
+}
+</style>
+
+</head><body>
+<header class="bar" id="bar">
+  <div class="bar-in">
+    <img class="logo" src="logo.png" alt="Logo de FIFA Club World Cup 25 Penales" width="44" height="44">
+    <div class="who">
+      <b>FIFA Club World Cup 25</b>
+      <span>Penales · versión para Windows</span>
+    </div>
+    <a class="dl" id="dl" href="FIFA%20Club%20Word%20Cup%20Penales.exe" download="FIFA Club Word Cup Penales.exe">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
+      <span id="dlt">Descargar en escritorio</span>
+    </a>
+    <button class="x" id="x" type="button" aria-label="Cerrar cartel" title="Cerrar">×</button>
+  </div>
+  <p class="msg" id="msg" role="status" hidden></p>
+</header>
+
+<iframe class="game" id="game" src="game.html" title="FIFA Club World Cup 25 Penales" allow="autoplay; fullscreen; screen-wake-lock"></iframe>
+
+<script>document.getElementById("x").addEventListener("click",function(){document.getElementById("bar").hidden=true})</script>
+</body></html>
